@@ -1,0 +1,82 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "build",
+  "model": "anthropic/claude-sonnet-4-6",
+  "small_model": "anthropic/claude-haiku-4-5",
+  "instructions": [
+    "AGENTS.md",
+    "docs/coding-standards.md",
+    "docs/coordination-rules.md",
+    "docs/context-management.md"
+  ],
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+  "agent": {
+    "ux-director": { "mode": "subagent" },
+    "engineering-director": { "mode": "subagent" },
+    "delivery-lead": { "mode": "subagent" },
+    "product-designer": { "mode": "subagent" },
+    "frontend-lead": { "mode": "subagent" },
+    "visual-design-lead": { "mode": "subagent" },
+    "content-lead": { "mode": "subagent" },
+    "motion-lead": { "mode": "subagent" },
+    "accessibility-lead": { "mode": "subagent" },
+    "i18n-lead": { "mode": "subagent" },
+    "performance-lead": { "mode": "subagent" },
+    "qa-lead": { "mode": "subagent" },
+    "release-manager": { "mode": "subagent" },
+    "security-lead": { "mode": "subagent" }
+  },
+  "command": {
+    "help": {
+      "description": "List all studio commands and when to use them",
+      "prompt": "Read the directory .opencode/commands/ and present a categorized overview of all available slash commands, grouped by workflow phase (Onboarding, Product/UX, Design, Architecture, Stories, Reviews, QA, Production, Release, Content/i18n, Team). For each command, list its name, one-line purpose, and which agent category handles it."
+    }
+  },
+  "plugin": [
+    "./.opencode/plugin"
+  ],
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git branch*": "allow",
+      "git rev-parse*": "allow",
+      "git add*": "allow",
+      "git commit*": "ask",
+      "git push*": "ask",
+      "npm test*": "allow",
+      "npm run test*": "allow",
+      "npm run lint*": "allow",
+      "npm run typecheck*": "allow",
+      "npx vitest*": "allow",
+      "npx playwright*": "allow",
+      "npx tsc*": "allow",
+      "rm -rf *": "deny",
+      "git push --force*": "deny",
+      "git push -f *": "deny",
+      "git reset --hard*": "deny",
+      "git clean -f*": "deny",
+      "*": "ask"
+    },
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "webfetch": "ask",
+    "websearch": "ask",
+    "external_directory": {
+      "**/.env": "deny",
+      "**/.env.*": "deny",
+      "**/secrets/**": "deny"
+    },
+    "skill": "allow"
+  },
+  "compaction": { "auto": true, "tail_turns": 15 },
+  "tool_output": { "max_lines": 200, "max_bytes": 8192 },
+  "snapshot": true,
+  "autoupdate": "notify"
+}

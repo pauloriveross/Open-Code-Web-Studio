@@ -1,0 +1,150 @@
+version: "1.0.0"
+phases:
+  - id: concept
+    name: Concept
+    description: |
+      Discover and frame the product. No code yet, no architecture.
+    commands:
+      - /start
+      - /brainstorm
+      - /map-features
+      - /quick-design
+      - /design-bible
+      - /ux-design
+    exit_criteria:
+      - design/fdsd/game-concept.md (or product-concept.md) exists
+      - User can articulate the core value prop in one sentence
+    next: systems-design
+
+  - id: systems-design
+    name: Systems Design
+    description: |
+      Decompose the concept into systems. Author one FDSD per system.
+    commands:
+      - /design-system
+      - /component-spec
+      - /ux-review
+      - /review-all-designs
+      - /propagate-design-change
+    exit_criteria:
+      - At least 3 FDSDs exist in design/fdsd/
+      - Component specs exist for core components
+      - Design tokens defined
+    next: technical-setup
+
+  - id: technical-setup
+    name: Technical Setup
+    description: |
+      Choose framework, scaffold project, write architecture.
+    commands:
+      - /setup-framework
+      - /create-architecture
+      - /architecture-decision
+      - /create-control-manifest
+      - /architecture-review
+      - /setup-engine
+    exit_criteria:
+      - Framework configured
+      - /create-architecture completed
+      - Critical ADRs recorded
+    next: pre-production
+
+  - id: pre-production
+    name: Pre-Production
+    description: |
+      Author UX specs, build a vertical slice, document it.
+    commands:
+      - /prototype
+      - /create-epics
+      - /create-stories
+      - /sprint-plan
+      - /usability-test-report
+    exit_criteria:
+      - One vertical slice built and tested
+      - Epic map exists
+      - First sprint planned
+    next: production
+
+  - id: production
+    name: Production
+    description: |
+      Execute sprint by sprint. Iterate.
+    commands:
+      - /dev-story
+      - /story-readiness
+      - /story-done
+      - /sprint-status
+      - /code-review
+      - /design-review
+      - /perf-profile
+      - /a11y-audit
+      - /security-audit
+      - /seo-audit
+      - /bug-report
+      - /bug-triage
+      - /retrospective
+      - /milestone-review
+    next: release
+
+  - id: release
+    name: Release
+    description: |
+      Cut a release. Smoke test. Changelog. Hotfix capability.
+    commands:
+      - /release-checklist
+      - /launch-checklist
+      - /changelog
+      - /patch-notes
+      - /hotfix
+      - /day-one-patch
+    next: null
+
+cross-cutting:
+  - /help
+  - /project-stage-detect
+  - /adopt
+  - /scope-check
+  - /tech-debt
+  - /gate-check
+  - /consistency-check
+  - /reverse-document
+  - /skill-test
+  - /skill-improve
+
+quality:
+  - /qa-plan
+  - /smoke-check
+  - /regression-suite
+  - /test-setup
+  - /test-helpers
+  - /test-evidence-review
+  - /test-flakiness
+  - /visual-diff
+
+team-orchestration:
+  - /team-feature
+  - /team-component
+  - /team-page
+  - /team-release
+  - /team-polish
+  - /team-content
+  - /team-experimentation
+  - /team-qa
+
+content:
+  - /onboard
+  - /localize
+  - /i18n-audit
+  - /content-audit
+  - /perf-budget-check
+
+review-modes:
+  full:
+    description: Director reviews at every gate.
+    who: All directors run their respective gates.
+  lean:
+    description: Phase transitions only.
+    who: Directors run gates at phase transitions, not per command.
+  solo:
+    description: No director reviews.
+    who: User reviews everything. Max speed.

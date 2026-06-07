@@ -1,0 +1,19 @@
+{
+  "name": "opencode-web-studio",
+  "version": "1.0.0",
+  "description": "OpenCode Web Studio — 51 agents, ~74 commands, 11 plugins, 12 skills, 11 path-scoped rules, 41 templates for coordinated frontend web development.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc -p .",
+    "lint": "tsc --noEmit -p .",
+    "test": "echo 'No plugin tests yet. Add tests under .opencode/plugin/__tests__/' && exit 0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "latest",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0"
+  }
+}
