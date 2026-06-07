@@ -14,11 +14,11 @@ Turn a single opencode session into a full frontend web development studio. 51 a
 
 ## Why This Exists
 
-Building a frontend app solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoded values, skipping design docs, or shipping untested code. There's no a11y audit, no perf budget enforcement, no one asking "does this actually fit the UX vision?"
+Scaling a frontend codebase with AI often turns into a race against technical debt. While raw code generation is fast, a standard chat interface lacks the institutional discipline required for production-ready engineering. Without guardrails, there is nothing stopping an LLM from ignoring design tokens, bypassing semantic HTML, omitting component test suites, or compounding state management anti-patterns.
 
-**OpenCode Web Studio** solves this by giving your opencode session the structure of a real frontend studio. Instead of one general-purpose assistant, you get 51 specialized agents organized into a studio hierarchy — directors who guard the product vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
+OpenCode Web Studio introduces engineering governance to your AI workspace. It replaces the single, generic chatbot with an interconnected network of 51 domain-specific agents modeled after high-performing product engineering organizations. Distributed across a three-tier operational hierarchy, these roles range from strategic Directors protecting UX fidelity to specialized engineering subagents focused entirely on localized performance, compliance, and framework patterns.
 
-The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
+Every line of code and architectural decision remains under your absolute control. However, instead of writing scripts in isolation, you operate alongside an automated development lifecycle that continuously enforces quality gates, challenges suboptimal implementations, and keeps the entire workspace structurally sound from inception to deployment.
 
 ---
 
